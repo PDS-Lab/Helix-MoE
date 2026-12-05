@@ -1,72 +1,34 @@
-# Helix-MoE Experimental Data
+# Helix-MoE Experimental Datasets
 
-This directory provides numerical datasets supporting the experimental evaluation of:
+This directory documents the experimental datasets associated with **Helix-MoE: Efficient Distributed MoE Serving via Expert Pool and Adaptive Load Balancing**.
 
-**Helix-MoE: Efficient Distributed MoE Serving via Expert Pool and Adaptive Load Balancing**
+The datasets cover expert activation characteristics, expert load balancing, GPU performance, parameter sensitivity, and distributed MoE inference performance.
 
-The spreadsheets are a **chart-free, curated transcription** of numerical values from figure-generation scripts and source Excel workbooks. Some values are precomputed or derived; they should **not** all be described as unprocessed measurement logs. No figures or plotting scripts are included.
-
-> **Upload status:** The four dataset/document files listed below still need to be uploaded into this directory. Do not cite these links as publicly available until the files appear here.
-
-## Files
+## Dataset Files
 
 | File | Description |
 | --- | --- |
-| [01_Expert_Activation_and_Load.xlsx](01_Expert_Activation_and_Load.xlsx) | Expert activation and computation-time measurements, per-layer activation counts, redundancy and load balancing data. |
-| [02_Hardware_and_Sensitivity.xlsx](02_Hardware_and_Sensitivity.xlsx) | H20/A100 timings, batch latency, window-size/KL sensitivity, cosine similarity, hot-expert observations. |
-| [03_System_Performance_Data.xlsx](03_System_Performance_Data.xlsx) | End-to-end performance comparisons, original workbook layout and cell-level provenance inventory. |
-| [Helix-MoE_Experimental_Data_Description.docx](Helix-MoE_Experimental_Data_Description.docx) | Data provenance, field definitions, unit notes, duplicate checks and limitations. |
+| `01_Expert_Activation_and_Load.xlsx` | Expert activation frequency, expert computation time, layer-wise activation distributions, redundancy configurations, and load-balancing results. |
+| `02_Hardware_and_Sensitivity.xlsx` | GPU computation time on NVIDIA H20 and A100, latency at different batch sizes, window-size sensitivity, KL divergence, cosine similarity, and hot-expert variation. |
+| `03_System_Performance_Data.xlsx` | End-to-end inference performance, throughput, latency, expert-parallel configurations, expert update overhead, and comparisons with other MoE serving methods. |
+| `Helix-MoE_Experimental_Data_Description.docx` | A description of the datasets, data fields, measurement units, and experimental settings. |
 
-Each workbook contains a `DATA_INDEX` worksheet identifying its datasets, sources and units where these were specified. Consult this index before interpreting or reusing data.
+## Dataset Overview
 
-## Dataset overview
+### 1. Expert Activation and Load
 
-### Expert activation and load
+This dataset contains expert activation counts and corresponding computation times, including activation distributions across 58 MoE layers and 256 experts. It also includes measurements related to expert redundancy, load distribution, and expert-parallel configurations.
 
-- 256 expert activation-count and compute-time pairs;
-- a 58-layer by 256-expert activation-count matrix;
-- redundancy rates, derived reductions and delay counts;
-- EP288 and EP144 arrays for EPLB and PF-MoE comparisons.
+### 2. Hardware Performance and Sensitivity
 
-### Hardware and sensitivity
+This dataset provides performance measurements for NVIDIA H20 and A100 GPUs, batch-size-dependent latency, and analyses of parameter sensitivity. Additional records include KL divergence across observation windows, cosine similarity over 512 steps, and changes in frequently activated experts.
 
-- 1,024 GPU timing source values each for H20 and A100;
-- batch-dependent tail latency, window-size/KL analysis;
-- 512-step cosine-similarity series and hot-expert observations.
+### 3. Distributed Inference Performance
 
-### System performance
+This dataset covers end-to-end system performance under different expert-parallel configurations and workloads. It includes throughput, inference latency, expert update overhead, and performance comparisons among Helix-MoE and baseline methods.
 
-- Organized performance benchmark records with source-cell locations;
-- original source workbook layout and cell inventory;
-- duplicate expert measurements retained for traceability only.
+## Project
 
-## Provenance and limitations
-
-The spreadsheets were assembled from two source Excel workbooks and eight Python figure-generation scripts supplied by the authors. Missing experimental values were not inferred or fabricated.
-
-The 256 expert measurement pairs represented in the system-performance workbook duplicate the expert measurement sheet in the activation workbook; they should not be counted as independent observations. Some sheets contain precomputed statistics or derived results rather than original runtime measurements. Certain metrics lack complete descriptions of units, trial protocols, checkpoints, seeds or measurement windows. Consult the manuscript and data description before quantitative reuse.
-
-## Usage
-
-1. Download the Excel workbook relevant to your experiment.
-2. Review its `DATA_INDEX` tab and any provenance or derivation notes.
-3. Consult the Word data-description document for limitations.
-4. Preserve source labels, zero-based indices, recorded units and the distinction between measured and derived quantities.
-
-## Source code
+**Helix-MoE: Efficient Distributed MoE Serving via Expert Pool and Adaptive Load Balancing**
 
 Project repository: https://github.com/PDS-Lab/Helix-MoE
-
-This data directory contains spreadsheets and documentation only. Check the repository separately for the availability of executable Helix-MoE implementation source code.
-
-## Data availability statement (after upload)
-
-After the listed files have been uploaded and verified publicly, the following statement can be used in the manuscript and journal submission system:
-
-> The numerical datasets supporting the experimental evaluation of this study are available at https://github.com/PDS-Lab/Helix-MoE/tree/main/experimental-data.
-
-A separate claim about source-code availability should be made only after the implementation code itself is publicly accessible.
-
-## Citation
-
-Please cite *Helix-MoE: Efficient Distributed MoE Serving via Expert Pool and Adaptive Load Balancing* when using these data. Full bibliographic details can be added after publication.
